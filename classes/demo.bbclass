@@ -1,0 +1,1 @@
+DEMO_CLASS_LOADED = "1"
