@@ -2,14 +2,36 @@ SUMMARY = "Première recette de démonstration"
 PN = "hello"
 PV = "1.0"
 
-SRC_URI = "http://127.0.0.1:8000/hello-1.0.txt"
-SRC_URI[sha256sum] = "412cd144569eefda4d2ff52175886955d22164861fc063a0d9b0fe5c3df18b93" 
+SRC_URI = "git://github.com/dorusrdt/bb-practice.git;protocol=https;branch=main;tag=v1.0"
+SRCREV = "c9fbf8c7ecc10b88cbe4d3c7afab604437d07dfa" 
 
 python do_fetch() {
     urls = (d.getVar("SRC_URI") or "").split()
     fetcher = bb.fetch.Fetch(urls, d)
     fetcher.download()
 }
+
+# S indique aux futures tâches où se trouve le code source prêt à utiliser.
+UNPACKDIR = "${WORKDIR}/unpacked"
+
+#S indique aux tâches suivantes quel dossier contient les sources.
+S = "${UNPACKDIR}/git"
+
+python do_unpack() {
+    urls = (d.getVar("SRC_URI") or "").split()
+    fetcher = bb.fetch.Fetch(urls, d)
+#-------------------------------------------------------------#
+    #unpackdir = d.getVar("UNPACKDIR") 
+    #Lit la valeur de UNPACKDIR dans les métadonnées. Dans notre recette, on l’a définie ainsi :
+    #bb.utils.mkdirhier(unpackdir)
+#-------------------------------------------------------------#
+#    fetcher.unpack("UNPACKDIR")
+    fetcher.unpack(d.getVar("UNPACKDIR"))
+}
+
+do_unpack[dirs] = "${UNPACKDIR}"
+
+addtask unpack after do_fetch before do_prepare
 
 #Dans la configuration Yocto/OpenEmbedded, cette autorisation est ajoutée explicitement 
 #dans base.bbclass avec do_fetch[network] = "1". Ton exercice utilise le BitBake générique
@@ -24,9 +46,14 @@ python do_build() {
 }
 
 python do_prepare() {
-    bb.plain("Préparation avant build")
+    import os
+    source = os.path.join(d.getVar("S"), "hello.txt")
+    with open(source, "r", encoding="utf-8") as f:
+        bb.plain("Contenu source : " + f.read().strip())
 }
 
 
 inherit need-helper
+#overide a base.bbclass pour que bb ajoute les stamp respective aux do_build
+unset do_build[nostamp]
 addtask prepare before do_build

@@ -9,3 +9,5 @@ python do_build() {
     bb.plain("Construction de helper")
 }
 
+#overide a base.bbclass pour que bb ajoute les stamp respective aux do_build
+unset do_build[nostamp]
