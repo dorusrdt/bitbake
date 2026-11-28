@@ -1,0 +1,22 @@
+From 106791d02efdb17b06c155334d6f88603867b9bb Mon Sep 17 00:00:00 2001
+From: D'Orus Tsitera <dorus.tsitera@outlook.com>
+Date: Fri, 27 Nov 2026 10:43:16 +0000
+Subject: [PATCH] feat: Adding new data
+
+Signed-off-by: D'Orus Tsitera <dorus.tsitera@outlook.com>
+---
+ measurements.csv | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/measurements.csv b/measurements.csv
+index 2fa83ba..741e847 100644
+--- a/measurements.csv
++++ b/measurements.csv
+@@ -3,3 +3,4 @@ timestamp,temperature,humidity
+ 2026-11-25 11:00:00,24.0,48.1
+ 2026-11-25 12:00:00,21.5,50.0
+ 2026-11-25 13:00:00,26.0,42.5
++2026-11-25 14:00:00,23.6,41.8
+-- 
+2.34.1
+

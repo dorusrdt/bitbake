@@ -3,7 +3,9 @@ PN = "hello"
 PV = "1.0"
 
 SRC_URI = "git://github.com/dorusrdt/bb-practice.git;protocol=https;branch=main;tag=v1.0"
-SRCREV = "c9fbf8c7ecc10b88cbe4d3c7afab604437d07dfa" 
+SRCREV = "c9fbf8c7ecc10b88cbe4d3c7afab604437d07dfa"
+
+PROVIDES += "hello"
 
 python do_fetch() {
     urls = (d.getVar("SRC_URI") or "").split()
@@ -12,6 +14,7 @@ python do_fetch() {
 }
 
 # S indique aux futures tâches où se trouve le code source prêt à utiliser.
+
 UNPACKDIR = "${WORKDIR}/unpacked"
 
 #S indique aux tâches suivantes quel dossier contient les sources.
@@ -54,6 +57,6 @@ python do_prepare() {
 
 
 inherit need-helper
-#overide a base.bbclass pour que bb ajoute les stamp respective aux do_build
+#overide a base.bbclass pour que bb ajoute les stamp respective au do_build
 unset do_build[nostamp]
 addtask prepare before do_build

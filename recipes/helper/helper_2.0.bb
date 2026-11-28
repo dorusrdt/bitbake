@@ -3,7 +3,7 @@ PN = "helper"
 PV = "2.0"
 
 PROVIDES += "virtual-demo"
-DEFAULT_PREFERENCE = "-1"
+#DEFAULT_PREFERENCE = "-1"
 
 python do_build() {
     bb.plain("Construction de helper version 2.0")

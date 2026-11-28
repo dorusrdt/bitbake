@@ -1,0 +1,22 @@
+From 49d89b907c92cfca28a0b0ccd2dcd8d4f8f32121 Mon Sep 17 00:00:00 2001
+From: D'Orus Tsitera <dorus.tsitera@outlook.com>
+Date: Fri, 27 Nov 2026 15:29:01 +0000
+Subject: [PATCH] feat: Licensing src/main.c file
+
+Signed-off-by: D'Orus Tsitera <dorus.tsitera@outlook.com>
+---
+ src/main.c | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/src/main.c b/src/main.c
+index f2a1035..ea18f4e 100644
+--- a/src/main.c
++++ b/src/main.c
+@@ -1,3 +1,4 @@
++// SPDX-License-Identifier: MIT
+ #include <stdio.h>
+ #include <stdlib.h>
+ 
+-- 
+2.34.1
+
